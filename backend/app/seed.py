@@ -135,8 +135,8 @@ def seed_database(session: Session, demo_password: str) -> dict:
     if dataset is None:
         dataset = Dataset(
             code="gps-demo", kind="gps", schema_version="1.0", requires_consent=True,
-            title="GPS positions (demo)", classification="personal",
-            owner="Easy Way demo carrier", description="Demo GPS positions of BUS-01",
+            title="GPS-позиції транспорту (демо)", classification="internal",
+            owner="Easy Way (демо-перевізник)", description="Демонстраційні GPS-позиції транспорту BUS-01",
             retention_days=30,
         )
         session.add(dataset)
@@ -145,10 +145,10 @@ def seed_database(session: Session, demo_password: str) -> dict:
         dataset.kind = "gps"
         dataset.schema_version = "1.0"
         dataset.requires_consent = True
-        dataset.title = "GPS positions (demo)"
-        dataset.classification = "personal"
-        dataset.owner = "Easy Way demo carrier"
-        dataset.description = "Demo GPS positions of BUS-01"
+        dataset.title = "GPS-позиції транспорту (демо)"
+        dataset.classification = "internal"
+        dataset.owner = "Easy Way (демо-перевізник)"
+        dataset.description = "Демонстраційні GPS-позиції транспорту BUS-01"
         dataset.retention_days = 30
 
     consumer = get_or_create(session, Role, code="consumer")
