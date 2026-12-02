@@ -23,12 +23,14 @@ services:
       DB_NAME: easyway
       DB_USER: easyway
       DB_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env}
     ports:
       - "127.0.0.1:8000:8000"
   frontend:
     build: ./frontend
     environment:
       VITE_API_URL: http://localhost:8000
+      VITE_USE_MOCK: ${VITE_USE_MOCK:-true}
     ports:
       - "127.0.0.1:5173:5173"
 volumes:
